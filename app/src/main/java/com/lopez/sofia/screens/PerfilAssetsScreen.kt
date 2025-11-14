@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import com.lopez.sofia.estados.AssetProfileScreenState
 import com.lopez.sofia.model.AssetsProfile
 import com.lopez.sofia.ui.theme.AppTheme
+import androidx.compose.foundation.layout.height
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,7 +112,6 @@ fun PerfilAssetsContent(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Banner de estado (online/offline)
         if (statusText != null) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -130,95 +130,79 @@ fun PerfilAssetsContent(
             }
         }
 
-        // Sección principal: nombre, símbolo, precio y cambio
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = asset.name,
-                    fontSize = 32.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    textAlign = TextAlign.Center
-                )
+            Text(
+                text = asset.name,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                textAlign = TextAlign.Center
+            )
 
-                Text(
-                    text = asset.symbol,
-                    fontSize = 24.sp,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    textAlign = TextAlign.Center
-                )
+            Text(
+                text = asset.symbol,
+                fontSize = 24.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                textAlign = TextAlign.Center
+            )
 
-                Text(
-                    text = "Precio: $${asset.priceUsd}",
-                    fontSize = 20.sp,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-
-                Text(
-                    text = "Cambio 24h: ${asset.changePercent24Hr}%",
-                    fontSize = 18.sp,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
         }
 
-        // Sección de datos de mercado
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = "Información de mercado",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
+            Text(
+                text = "Precio: $${asset.priceUsd}",
+                fontSize = 20.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(top = 4.dp)
+            )
 
-                InfoRow(label = "Supply", value = asset.supply ?: "N/D")
-                InfoRow(label = "Max. Supply", value = asset.maxSupply ?: "N/D")
-                InfoRow(label = "Market Cap USD", value = asset.marketCapUsd ?: "N/D")
-            }
+
+            Text(
+                text = "Cambio 24h: ${asset.changePercent24Hr}%",
+                fontSize = 20.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+
+
+            Text(
+                text = "Supply: ${asset.supply}",
+                fontSize = 20.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+
+
+            Text(
+                text = "Max. Supply: ${asset.maxSupply}",
+                fontSize = 20.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+
+
+            Text(
+                text = "Market Cap USD: ${asset.marketCapUsd}",
+                fontSize = 20.sp,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(top = 4.dp)
+            )
         }
+
     }
 }
 
-@Composable
-private fun InfoRow(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier
-) {
-    Column(modifier = modifier) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.secondary
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(top = 2.dp)
-        )
-    }
-}
 
 @Preview(showBackground = true)
 @Composable
